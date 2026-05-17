@@ -1,0 +1,31 @@
+class TaskModel {
+  String taskName;
+  String taskDescription;
+  bool isHighPriority;
+  bool isDone;
+
+  TaskModel({
+    required this.taskName,
+    required this.taskDescription,
+    required this.isHighPriority,
+    this.isDone = false,
+  });
+
+  factory TaskModel.fromJson(Map<String, dynamic> json) {
+    return TaskModel(
+      taskName: json['taskName'],
+      taskDescription: json['taskDescription'],
+      isHighPriority: json['isHighPriority'],
+      isDone: json['isDone'] ?? false,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'taskName': taskName,
+      'taskDescription': taskDescription,
+      'isHighPriority': isHighPriority,
+      'isDone': isDone,
+    };
+  }
+}
